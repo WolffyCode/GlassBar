@@ -1,0 +1,14 @@
+// Where GlassBar looks for updates and where releases are published: the only place these are written. The app
+// reads them through its Info.plist; Scripts/release.sh and Scripts/release-keys.sh read this file directly.
+
+// The download site, always served over HTTPS. Change it here and nowhere else.
+UPDATE_SITE_HOST = app.opencodebay.com
+// The app's id on the site: its entry in data/apps.json, apps/<id>/appcast.xml and downloads/<id>/.
+UPDATE_APP_ID = glassbar
+// Sparkle's EdDSA public key, written by Scripts/release-keys.sh. While it is empty the app does not check for
+// updates at all, which is what a build of someone else's fork wants.
+SPARKLE_PUBLIC_KEY = T9jIw3b6KRZWmDom9hnjqX9KO9gF+pgJuU7rwZVSOAg=
+// The download site's repository, relative to the folder that holds this repository's main checkout.
+SITE_REPO_PATH = app-opencodebay
+// The site's own deploy script, relative to its repository; Scripts/release.sh --deploy runs it there.
+SITE_DEPLOY_SCRIPT = deploy.sh

@@ -1,0 +1,3 @@
+// The build settings of every configuration: who signs the app, and where it finds its updates.
+#include "Signing.xcconfig"
+#include "Updates.xcconfig"

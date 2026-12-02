@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.dSYM
+*.dSYM.zip
+*.ipa
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Carthage / CocoaPods
+Carthage/Build/
+Pods/
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器与本地工具
+.vscode/
+.idea/
+*.swp
+.superpowers/
+.claude/
+.paseo/

@@ -1,0 +1,28 @@
+# Runs the core package's unit tests on every push and pull request. It builds nothing signed and publishes
+# nothing; no secrets are used.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The panel module uses the glass view of the macOS 26 SDK.
+      - name: Use Xcode 26
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$XCODE" ]; then
+            echo "This runner has no Xcode 26:"; ls -d /Applications/Xcode*.app; exit 1
+          fi
+          sudo xcode-select -s "$XCODE"
+      - name: Core package tests
+        run: swift test --package-path Packages/GlassBarCore
+      - name: Release tool tests
+        run: python3 -m unittest discover -s Scripts/tests
